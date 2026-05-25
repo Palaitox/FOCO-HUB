@@ -1,0 +1,6 @@
+{
+  "name": "DIAGNOSTICO JAVE HUB",
+  "description": "Plataforma de evaluación para la implementación de Inteligencia Artificial en instituciones educativas y empresas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

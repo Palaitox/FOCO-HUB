@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", serif;
+
+  --color-natural-bg: #f5f5f0;
+  --color-natural-accent: #5A5A40;
+  --color-natural-border: #d8d8ce;
+  --color-natural-text: #2d2d2d;
+  --color-natural-nav: #efefe9;
+  --color-natural-card: #ffffff;
+
+  /* Overriding brand colors to match the theme's accent for easier integration */
+  --color-brand-50: #f7f7f2;
+  --color-brand-100: #efefea;
+  --color-brand-200: #e5e5dc;
+  --color-brand-300: #d8d8ce;
+  --color-brand-400: #a3a38a;
+  --color-brand-500: #7c7c5d;
+  --color-brand-600: #5A5A40;
+  --color-brand-700: #4a4a35;
+  --color-brand-800: #3a3a2a;
+  --color-brand-900: #2a2a1f;
+}
+
+@layer base {
+  body {
+    @apply bg-natural-bg text-natural-text font-sans antialiased;
+  }
+}
+
+.tab-active {
+  @apply bg-natural-accent text-white rounded-l-lg transition-all;
+}
+
+.tab-inactive {
+  @apply text-slate-600 hover:bg-natural-nav hover:text-natural-accent rounded-l-lg transition-all;
+}
+
+.scale-btn {
+  @apply w-9 h-9 flex items-center justify-center border border-natural-border rounded-full text-sm cursor-pointer transition-all hover:bg-natural-nav;
+}
+
+.scale-btn-active {
+  @apply bg-natural-accent text-white border-natural-accent scale-105;
+}
+
+.input-area {
+  @apply bg-[#fdfdfb] border border-natural-border rounded-lg p-3 w-full resize-none text-sm focus:outline-none focus:border-natural-accent transition-colors;
+}
+
+/* --- Estilos de Optimización para Descarga en PDF (html2pdf) --- */
+#informe-final.generating-pdf {
+  width: 920px !important;
+  max-width: 920px !important;
+  padding: 32px !important;
+  background-color: #ffffff !important;
+  color: #2d2d2d !important;
+  box-shadow: none !important;
+}
+
+#informe-final.generating-pdf .pdf-only {
+  display: block !important;
+}
+
+#informe-final.generating-pdf .hidden.print\:block {
+  display: block !important;
+}
+
+/* Forzar la visualización completa de listas en lugar de barras de desplazamiento */
+#informe-final.generating-pdf .max-h-\[360px\] {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+#informe-final.generating-pdf .overflow-y-auto {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Ocultar scrollbars durante la generación */
+#informe-final.generating-pdf ::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Prevenir saltos de página a mitad de tarjetas y secciones */
+#informe-final.generating-pdf .break-inside-avoid {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+#informe-final.generating-pdf section {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  margin-bottom: 32px !important;
+}
+
+/* Estructuración Responsiva Estática para el PDF */
+#informe-final.generating-pdf .grid {
+  display: grid !important;
+}
+
+/* Sección A usa ahora layout vertical (space-y-6), no necesita override de grid */
+
+/* Sección B: Forzar apilamiento ordenado de Fortalezas y Debilidades */
+#informe-final.generating-pdf .grid-cols-1.xl\:grid-cols-2 {
+  grid-template-columns: 1fr !important;
+  gap: 24px !important;
+}
+
+/* Sección C: Subbloques a 2 columnas para optimizar espacio */
+#informe-final.generating-pdf .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+/* Alertas de mitigación y comentarios cualitativos a 2 columnas fijas */
+#informe-final.generating-pdf .grid-cols-1.md\:grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+/* Matriz de Decisión: la cuadrícula interior ya tiene max-w-2xl; solo limitamos la altura */
+#informe-final.generating-pdf .matriz-decision-grid {
+  max-height: 420px !important;
+}
+
+/* --- Soporte y Optimización para Impresión Nativa del Navegador (@media print) --- */
+@media print {
+  /* Ocultar elementos de pantalla e interactivos */
+  .non-printable, 
+  header, 
+  aside, 
+  footer, 
+  button, 
+  [data-html2canvas-ignore="true"] {
+    display: none !important;
+  }
+
+  body, 
+  html {
+    background-color: #ffffff !important;
+    color: #2d2d2d !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important; /* Ajuste leve para legibilidad óptima en papel */
+  }
+
+  /* Adaptar el contenedor principal */
+  #informe-final-window {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  #informe-final {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Mostrar elementos específicos de impresión y PDF */
+  .pdf-only {
+    display: block !important;
+  }
+
+  .hidden.print\:block {
+    display: block !important;
+  }
+
+  /* Expandir por completo las listas con scrollbars */
+  .max-h-\[360px\] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .overflow-y-auto {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Evitar saltos de página dentro de bloques individuales pequeños, pero permitir que las secciones fluyan naturalmente */
+  .break-inside-avoid,
+  .bg-white.rounded-3xl:not(section) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  section {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  /* Evitar cortes molestos a la mitad de tarjetas de preguntas y respuestas o bloques individuales */
+  #informe-final .space-y-3 > div,
+  #informe-final .grid > div,
+  #informe-final .divide-y > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Ajustes estructurales de los grids de Tailwind para impresión */
+  #informe-final .grid {
+    display: grid !important;
+  }
+
+  /* Sección A usa layout vertical nativo, no requiere override */
+
+  /* Sección B: Apilar Fortalezas y Debilidades verticalmente para evitar cortes laterales */
+  #informe-final .grid-cols-1.xl\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  /* Sección C: Subbloques en grid estable de 2 columnas */
+  #informe-final .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  /* Sección D: Comentarios en grid estable de 2 columnas */
+  #informe-final .grid-cols-1.md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  /* Matriz de Decisión: la cuadrícula interior ya tiene max-w-2xl; solo limitamos la altura */
+  .matriz-decision-grid {
+    max-height: 420px !important;
+  }
+
+  /* Forzar la impresión a color exacta en todos los elementos del navegador */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+
