@@ -32,7 +32,7 @@ export const BLOCKS: Block[] = [
         id: 'B1',
         title: 'B1. Liderazgo y patrocinio del piloto',
         questions: [
-          { id: 1, text: '¿Hay al menos una persona claramente responsable de liderar un piloto de IA enfocado en diseño de materiales y planeación de clase?', type: 'scale', scaleType: 'A' },
+          { id: 1, text: '¿Hay personas claramente responsables de liderar un piloto de IA enfocado en diseño de materiales y planeación de clase?', type: 'scale', scaleType: 'A' },
           { id: 2, text: '¿La coordinación/dirección tiene interés explícito en explorar el uso de IA para apoyar el trabajo docente?', type: 'scale', scaleType: 'A' },
           { id: 3, text: '¿Las autoridades académicas con las que se articula apoyarían un piloto de este tipo?', type: 'scale', scaleType: 'A' },
           { id: 4, text: 'Desde tu rol, ¿qué te haría sentir que este piloto está realmente respaldado por la Javeriana?', type: 'text' },
